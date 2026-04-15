@@ -1,0 +1,177 @@
+﻿@page "{id:int}"
+@model TestASP.NET.Pages.DetailsModel
+@{
+    ViewData["Title"] = "تفاصيل الموظف";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-page="/Index"><i class="bi bi-people"></i> الموظفون</a></li>
+            <li class="breadcrumb-item active" aria-current="page">تفاصيل الموظف</li>
+        </ol>
+    </nav>
+
+    @if (Model.Employee == null)
+    {
+        <div class="alert alert-warning text-center">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            الموظف غير موجود.
+            <a asp-page="/Index" class="alert-link">العودة للقائمة</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            <!-- بطاقة المعلومات الأساسية مع الصورة -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden sticky-lg-top" style="top: 20px;">
+                    <div class="card-body text-center p-4">
+                        <!-- الصورة الشخصية -->
+                        <div class="mb-4">
+                            <img src="@Model.Employee.ImagePath"
+                                 alt="@Model.Employee.Name"
+                                 class="img-fluid rounded-circle border border-4 border-white shadow"
+                                 style="width: 180px; height: 180px; object-fit: cover;"
+                                 onerror="this.onerror=null; this.src='/images/default-avatar.png';" />
+                        </div>
+
+                        <h3 class="fw-bold mb-1">@Model.Employee.Name</h3>
+                        <p class="text-muted mb-3">
+                            <i class="bi bi-building me-1"></i>@Model.Employee.Department
+                        </p>
+
+                        <div class="d-grid gap-2">
+                            <a asp-page="/Edit" asp-route-id="@Model.Employee.Id" class="btn btn-outline-primary">
+                                <i class="bi bi-pencil-square me-2"></i>تعديل البيانات
+                            </a>
+                            <a asp-page="/Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>العودة للقائمة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة التفاصيل الكاملة -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="card-header bg-gradient bg-primary text-white p-4 border-0">
+                        <h4 class="mb-0 fw-semibold">
+                            <i class="bi bi-info-circle-fill me-2"></i>معلومات تفصيلية
+                        </h4>
+                    </div>
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="row g-4">
+                            <!-- البريد الإلكتروني -->
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3">
+                                        <i class="bi bi-envelope-fill text-primary fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">البريد الإلكتروني</small>
+                                        <span class="fw-medium">@Model.Employee.Email</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- رقم الجوال -->
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-success bg-opacity-10 rounded-3 p-3 me-3">
+                                        <i class="bi bi-telephone-fill text-success fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">رقم الجوال</small>
+                                        <span class="fw-medium" dir="ltr">@Model.Employee.Phone</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- الراتب -->
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-warning bg-opacity-10 rounded-3 p-3 me-3">
+                                        <i class="bi bi-cash-stack text-warning fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">الراتب الشهري</small>
+                                        <span class="fw-medium">@Model.Employee.Salary.ToString("N2") $</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- العمر -->
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-info bg-opacity-10 rounded-3 p-3 me-3">
+                                        <i class="bi bi-calendar-heart text-info fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">العمر</small>
+                                        <span class="fw-medium">@Model.Employee.Age سنة</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- تاريخ التوظيف -->
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-secondary bg-opacity-10 rounded-3 p-3 me-3">
+                                        <i class="bi bi-calendar-check text-secondary fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">تاريخ التوظيف</small>
+                                        <span class="fw-medium">@Model.Employee.HireDate.ToString("dd MMMM yyyy")</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- مدة الخدمة -->
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-danger bg-opacity-10 rounded-3 p-3 me-3">
+                                        <i class="bi bi-hourglass-split text-danger fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">مدة الخدمة</small>
+                                        <span class="fw-medium">@Model.GetEmploymentDuration()</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- العنوان الكامل -->
+                        <hr class="my-4">
+                        <div class="d-flex align-items-start">
+                            <div class="bg-dark bg-opacity-10 rounded-3 p-3 me-3">
+                                <i class="bi bi-geo-alt-fill text-dark fs-5"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block mb-1">العنوان</small>
+                                <span class="fw-medium">@Model.Employee.Address</span>
+                            </div>
+                        </div>
+
+                        <!-- معلومات إضافية (تاريخ الإنشاء) -->
+                        <hr class="my-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <small class="text-muted d-block">تاريخ الإضافة في النظام</small>
+                                <span>@Model.Employee.CreatedAt.ToString("dd MMMM yyyy - hh:mm tt")</span>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <span class="badge bg-light text-dark">
+                                    <i class="bi bi-fingerprint"></i> رقم المعرف: @Model.Employee.Id
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
